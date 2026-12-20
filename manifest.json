@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "CP Sheet Tracker",
+  "version": "1.1.0",
+  "description": "Log competitive-programming practice to your Google Sheet.",
+  "action": {
+    "default_title": "CP Sheet Tracker",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://codeforces.com/*",
+    "https://script.google.com/*",
+    "https://script.googleusercontent.com/*"
+  ]
+}

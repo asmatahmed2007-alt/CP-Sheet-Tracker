@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CP Sheet Tracker</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main>
+      <header><div><p class="eyebrow">practice logger</p><h1>CP Sheet Tracker</h1></div><button id="settings-toggle" class="icon-button" title="Settings" aria-label="Settings">⚙</button></header>
+
+      <section id="tracker-view">
+        <form id="entry-form">
+          <div class="field"><label for="problem">Problem name or Codeforces URL</label><div class="input-with-action"><input id="problem" required placeholder="e.g. 1902C — Insert and Equalize" autocomplete="off" /><button type="button" id="detect" title="Detect Codeforces problem">↗</button></div><small id="cf-status">Paste a Codeforces URL to fill the problem name and difficulty.</small></div>
+          <div class="grid two"><div class="field"><label for="date">Date</label><input id="date" type="date" required /></div><div class="field"><label for="tags">Tags</label><input id="tags" placeholder="dp, greedy" /></div></div>
+          <div class="grid two"><div class="field"><label for="difficulty">Difficulty</label><input id="difficulty" placeholder="e.g. 1200" /></div><div class="field"><label for="submissions">Submissions</label><input id="submissions" type="number" min="1" value="1" /></div></div>
+          <div class="timer"><div><span>TIME TAKEN</span><strong id="timer-value">00:00</strong></div><div class="timer-actions"><button type="button" id="timer-toggle">Start</button><button type="button" id="timer-reset" class="quiet">Reset</button></div></div>
+          <div class="field"><label for="verdict">Verdict</label><select id="verdict"><option value="ACC">ACC</option><option value="WA">WA</option><option value="TLE">TLE</option><option value="MLE">MLE</option><option value="RE">RE</option><option value="CE">CE</option><option value="SKIP">SKIP</option></select></div>
+          <div class="field"><label for="notes">Notes</label><textarea id="notes" rows="2" placeholder="What did you learn?"></textarea></div>
+          <p id="message" class="message" role="status"></p><button id="save" class="primary" type="submit">Save to sheet</button>
+        </form>
+      </section>
+
+      <section id="settings-view" hidden>
+        <div class="settings-heading"><button id="back" class="back-button">←</button><div><p class="eyebrow">configuration</p><h2>Sheet settings</h2></div></div>
+        <form id="settings-form"><div class="field"><label for="sheet-url">Google Sheet link</label><input id="sheet-url" type="url" required placeholder="https://docs.google.com/spreadsheets/d/..." /><small>Paste the full Google Sheets URL.</small></div><div class="field"><label for="apps-script-url">Apps Script Web App URL</label><input id="apps-script-url" type="url" required placeholder="https://script.google.com/macros/s/..." /><small>Created from the AppsScript.gs file included with this extension.</small></div><div class="field"><label for="access-key">Access key</label><input id="access-key" type="password" required placeholder="Your private access key" /></div><div class="field"><label for="sheet-name">Tab name</label><input id="sheet-name" required value="Sheet1" placeholder="Sheet1" /><small>Use the tab holding the columns Date through Notes.</small></div><p id="settings-message" class="message" role="status"></p><button class="primary" type="submit">Save settings</button></form>
+        <aside><strong>One-time setup</strong><p>Deploy the included Apps Script as a Web App, then paste its URL and access key above. No Google Cloud billing or card is needed.</p></aside>
+      </section>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
